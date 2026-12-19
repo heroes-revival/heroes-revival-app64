@@ -7,8 +7,8 @@ game's program.
 > **Just want to play?** You do not need this repository. The
 > **[patcher](https://github.com/heroes-revival/heroes-revival-patcher#play-without-a-computer)** already comes with the result and puts your game inside.
 >
-> **Looking for maintainers.** Issues and pull requests may stay without an answer; forks are welcome.
-> See [CONTRIBUTING.md](CONTRIBUTING.md).
+> **Finished, not maintained.** There is no support, and issues and pull requests are closed. You are free to copy
+> the project ("fork"), change it and share your version. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 It contains no part of the game. What it builds is an app without a game in it.
 
@@ -105,12 +105,15 @@ When something goes wrong on the phone: `DEBUG=true sh build.sh` makes an app th
 
 Both are downloaded when building and are not part of this repository.
 
-## Legal
+## Legal and copyright
 
-This project contains only code written by its contributors. It contains no code, pictures, sounds, data or
-program of the original game; the names of functions and packages that appear in it are only those needed for the
-game to run. Each player supplies their own copy. It is not affiliated with, endorsed by or connected to the original
-game's publisher or rights holders. Trademarks belong to their owners.
+- **Unofficial fan project, with no commercial purpose.** It is not affiliated with, authorized, endorsed or sponsored by
+  the original game's developers, publisher or rights holders.
+- **The game is not here.** This repository has no code, pictures, sounds or data taken from it; the function and package names that appear are only those the game needs to run. Each player supplies their own copy. The game, its characters, names, pictures, music and texts belong to their
+  respective owners. All trademarks belong to their owners and, where they appear, only say what the software works with.
+- **The license below covers only this project's own code.** It gives no rights over the game. Please do not share the
+  game, its files or an app that has the game inside, and follow the laws of your country.
+- **No warranty.** The software is provided as it is; you use it at your own risk.
 
 ## License
 
