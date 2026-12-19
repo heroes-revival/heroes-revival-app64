@@ -1,0 +1,24 @@
+# Game content: never commit any of it.
+*.apk
+*.so
+*.dat
+*.zip
+*.mp4
+*.AGS
+*.RHG
+/root/
+/libs/
+/*.png
+
+# Signing keys belong to each player.
+*.jks
+*.pem
+key/
+
+# Build output.
+/parts/
+/third_party/
+/jit/build/
+/jit/out/
+/app64
+/app64.exe

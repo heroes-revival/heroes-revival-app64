@@ -1,0 +1,35 @@
+diff --git a/src/dynarmic/backend/exception_handler_posix.cpp b/src/dynarmic/backend/exception_handler_posix.cpp
+index 2d76358..a18d2bf 100644
+--- a/src/dynarmic/backend/exception_handler_posix.cpp
++++ b/src/dynarmic/backend/exception_handler_posix.cpp
+@@ -88,20 +88,7 @@ void RegisterHandler() {
+ }
+ 
+ SigHandler::SigHandler() {
+-    const size_t signal_stack_size = std::max<size_t>(SIGSTKSZ, 2 * 1024 * 1024);
+-
+-    signal_stack_memory = std::malloc(signal_stack_size);
+-
+-    stack_t signal_stack;
+-    signal_stack.ss_sp = signal_stack_memory;
+-    signal_stack.ss_size = signal_stack_size;
+-    signal_stack.ss_flags = 0;
+-    if (sigaltstack(&signal_stack, nullptr) != 0) {
+-        fmt::print(stderr, "dynarmic: POSIX SigHandler: init failure at sigaltstack\n");
+-        supports_fast_mem = false;
+-        return;
+-    }
+-
++    // Local change: Go already gave every thread a signal stack.
+     struct sigaction sa;
+     sa.sa_handler = nullptr;
+     sa.sa_sigaction = &SigHandler::SigAction;
+@@ -247,7 +234,7 @@ void SigHandler::SigAction(int sig, siginfo_t* info, void* raw_context) {
+         }
+     }
+ 
+-    fmt::print(stderr, "Unhandled {} at pc {:#018x}\n", sig == SIGSEGV ? "SIGSEGV" : "SIGBUS", CTX_PC);
++    // Local change: silent, the next handler reports it.
+ 
+ #elif defined(MCL_ARCHITECTURE_RISCV)
+ 

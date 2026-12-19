@@ -1,0 +1,50 @@
+name: release
+# Builds the parts the patcher needs and opens a draft release when a version
+# tag such as v1.0.0 is pushed. Nothing is public until someone publishes it.
+# Publish it before making a release of the patcher, which takes parts.zip.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app64
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/heroes-revival-server
+          path: server
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/heroes-revival-patcher
+          path: patcher
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: app64/go.mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Android tools
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-33" "build-tools;36.0.0" "ndk;27.2.12479018" > /dev/null
+          sudo apt-get install -y ninja-build
+      - name: Build
+        working-directory: app64
+        run: |
+          go test .
+          sh get-deps.sh
+          sh jit/build.sh
+          sh build.sh
+          mkdir out
+          zip -qr out/parts.zip parts
+          (cd out && sha256sum parts.zip > SHA256SUMS.txt)
+      - name: Draft release
+        working-directory: app64
+        run: gh release create "$GITHUB_REF_NAME" out/* --draft --title "$GITHUB_REF_NAME" --notes "Parts used by the patcher. To play, get the patcher instead. The game is not included."
+        env:
+          GH_TOKEN: ${{ github.token }}

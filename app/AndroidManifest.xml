@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="heroes.revival" android:versionCode="1" android:versionName="1.0.0">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <application android:label="Heroes Revival" android:icon="@drawable/icon" android:allowBackup="false" android:extractNativeLibs="true" android:debuggable="false" android:usesCleartextTraffic="true">
+  <activity android:name="heroes.revival.Main" android:exported="true" android:screenOrientation="portrait" android:configChanges="orientation|screenSize|keyboardHidden" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+ </application>
+</manifest>
